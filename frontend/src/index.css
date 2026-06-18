@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Reset ───────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #0A0E1A;
+  color: #E5E7EB;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0A0E1A; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6C63FF; }
+
+/* ── Glassmorphism Card ───────────────── */
+.glass-card {
+  background: rgba(17, 24, 39, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 16px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(108, 99, 255, 0.35);
+  box-shadow: 0 0 20px rgba(108, 99, 255, 0.1);
+}
+
+/* ── Gradient Text ────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #6C63FF 0%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Status Badge ─────────────────────── */
+.status-safe {
+  background: rgba(0, 196, 140, 0.15);
+  color: #00C48C;
+  border: 1px solid rgba(0, 196, 140, 0.3);
+}
+.status-congested {
+  background: rgba(255, 77, 109, 0.15);
+  color: #FF4D6D;
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  animation: congestion-pulse 1.5s ease-in-out infinite;
+}
+@keyframes congestion-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+  50%       { box-shadow: 0 0 0 6px rgba(255, 77, 109, 0.2); }
+}
+
+/* ── Input Field ──────────────────────── */
+.network-input {
+  background: rgba(31, 41, 55, 0.6);
+  border: 1px solid #374151;
+  border-radius: 10px;
+  color: #F9FAFB;
+  padding: 10px 14px;
+  width: 100%;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.network-input:focus {
+  border-color: #6C63FF;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+.network-input::placeholder { color: #6B7280; }
+
+/* ── Primary Button ───────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #6C63FF 0%, #5A52E5 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(108,99,255,0.45); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ── Metric Card ──────────────────────── */
+.metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── Recharts overrides ───────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #111827 !important;
+  border: 1px solid #374151 !important;
+  border-radius: 8px !important;
+  color: #E5E7EB !important;
+}
+.recharts-cartesian-axis-tick-value { fill: #6B7280 !important; font-size: 11px; }
+.recharts-legend-item-text { color: #9CA3AF !important; font-size: 12px; }
+
+/* ── Loading Spinner ──────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 22px; height: 22px;
+  border: 3px solid rgba(108,99,255,0.3);
+  border-top-color: #6C63FF;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* ── Live Dot ─────────────────────────── */
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #00C48C;
+  animation: live-blink 1.4s ease-in-out infinite;
+}
+@keyframes live-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,196,140,0.6); }
+  50%       { opacity: 0.4; box-shadow: 0 0 0 5px rgba(0,196,140,0); }
+}
+
+/* ── Progress Bar ─────────────────────── */
+.confidence-bar-track {
+  height: 6px; background: #1F2937; border-radius: 9999px; overflow: hidden;
+}
+.confidence-bar-fill {
+  height: 100%; border-radius: 9999px;
+  background: linear-gradient(90deg, #6C63FF, #00D4FF);
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
